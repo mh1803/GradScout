@@ -1,0 +1,54 @@
+# =====================
+# Python
+# =====================
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv / Python tool caches
+.uv/
+.python-version
+
+# =====================
+# Testing
+# =====================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =====================
+# Logs
+# =====================
+*.log
+
+# =====================
+# OS / Editor
+# =====================
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# =====================
+# FastAPI / Runtime
+# =====================
+*.sqlite3
+.env
+
+# =====================
+# Frontend (for later)
+# =====================
+node_modules/
+dist/
+build/
+
+# =====================
+# Misc
+# =====================
+*.tmp
