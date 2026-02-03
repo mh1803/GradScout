@@ -17,7 +17,6 @@ def test_can_create_job():
         source="Job Board",
         url="https://example.com",
         posted_at=datetime.now(timezone.utc),
-        score=0.0
     )
 
     assert job.title == "Graduate Software Engineer"

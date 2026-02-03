@@ -22,7 +22,6 @@ def test_add_job():
         source="Job Board",
         url="https://example.com",
         posted_at=datetime.now(timezone.utc),
-        score=0.0
     )
     
     # Add the job to the service
