@@ -11,4 +11,5 @@ class Job:
     source: str
     url: str
     posted_at: datetime
+    expires_at: datetime
     

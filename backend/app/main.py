@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, HttpUrl
 from uuid import uuid4
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from app.core.models import Job
 from app.core.job_service import JobService
 
@@ -9,6 +9,9 @@ app = FastAPI(title="GradScout API")
 
 # Service instance
 job_service = JobService()
+
+# Expiry duration in days
+DAYS_UNTIL_EXPIRATION = 30
 
 # Pydantic model for job creation
 class JobCreate(BaseModel):
@@ -29,6 +32,8 @@ def list_jobs():
 
 @app.post("/jobs")
 def create_job(job_create: JobCreate):
+
+    expires_at = job_create.posted_at + timedelta(days=DAYS_UNTIL_EXPIRATION)
     
     # Convert JobCreate Pydantic model to Job dataclass
     job = Job(
@@ -39,6 +44,7 @@ def create_job(job_create: JobCreate):
         source=job_create.source,
         url=str(job_create.url),
         posted_at=job_create.posted_at,
+        expires_at=expires_at
     )
     job_service.add_job(job)
     return job
